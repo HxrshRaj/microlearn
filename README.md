@@ -20,6 +20,30 @@ This started as a single-user MVP (JSON-file storage, no accounts). This phase t
 - **XP system** — partial credit based on quiz score, not all-or-nothing
 - **Streak tracking** — current streak and longest streak, calculated from real activity dates (not just a counter that never resets)
 
+## Product analytics (Amplitude)
+
+The live app is instrumented for product analytics: Amplitude's Browser SDK on the frontend and its HTTP API v2 on the server, with one pseudonymous `user_id` and a shared `device_id`/`session_id` across both sides, an opt-out switch on the Profile page (Global Privacy Control and Do-Not-Track are honoured), and no PII in any event. Nothing is sent unless `AMPLITUDE_API_KEY` is set.
+
+| | |
+|---|---|
+| Tracking plan (events, properties, when each fires) | [docs/analytics/tracking-plan.md](docs/analytics/tracking-plan.md) |
+| Code | [server/lib/analytics.js](server/lib/analytics.js), [public/analytics.js](public/analytics.js), [server/lib/experiments.js](server/lib/experiments.js) |
+| Tests (mocked SDK / transport) | [tests/analytics/](tests/analytics) |
+| Labelled-**simulated** traffic (600 synthetic learners, every event in CSV) | [analysis/simulator.py](analysis/simulator.py), [analysis/data/simulated_events.csv](analysis/data/simulated_events.csv) |
+| Funnel, retention, behaviour, A/B test in SQL **and** pandas (must agree) | [analysis/sql/](analysis/sql), [analysis/metrics.py](analysis/metrics.py), [notebook](analysis/microlearn_analytics.ipynb) |
+| A/B pre-registration and result | [docs/analytics/experiment-xp-rule.md](docs/analytics/experiment-xp-rule.md) |
+| Stakeholder report | [docs/analytics/insights-report.md](docs/analytics/insights-report.md) |
+| Amplitude project setup and chart definitions | [docs/analytics/amplitude-setup.md](docs/analytics/amplitude-setup.md) |
+
+Headline numbers, **from simulated data**: 95% of learners complete a first lesson but only 20% reach a 3-day streak; day-1 / day-7 / day-28 retention are 32% / 17.5% / 3.4%. The XP-rule A/B test (300 per arm) was inconclusive at +1.7 pp (95% CI −5.1 to +8.5, p = 0.63), while the simulator's true effect is −1.9 pp: the test was underpowered, as the pre-registration warned. Amplitude dashboard screenshots aren't in the repo yet, because they have to be taken from the Amplitude account (see the setup doc).
+
+```bash
+pip install -r analysis/requirements.txt
+python -m analysis.simulator                 # regenerate the simulated events (seeded, byte-identical)
+python -m pytest analysis/tests              # SQL == pandas, simulator integrity
+python -m analysis.send_to_amplitude         # dry run; add --send with AMPLITUDE_API_KEY set
+```
+
 ## Tech stack
 
 - **Backend**: Node.js, Express 5

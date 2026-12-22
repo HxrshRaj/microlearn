@@ -1,0 +1,18 @@
+{
+  "data_source": "simulated",
+  "n_learners": 20000,
+  "seed": 777,
+  "users_per_arm": {
+    "all_or_nothing": 9981,
+    "partial_credit": 10019
+  },
+  "return_rate": {
+    "all_or_nothing": 0.7635507464181945,
+    "partial_credit": 0.782812655953688
+  },
+  "true_effect_pp": -1.93,
+  "ci95_pp": [
+    -3.09,
+    -0.77
+  ]
+}

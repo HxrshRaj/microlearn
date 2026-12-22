@@ -48,3 +48,27 @@ The simulated dataset has 600 users, about 300 per arm, so the **minimum detecta
 - Significant and treatment worse: keep partial credit.
 - Significant and treatment better (with the guardrail OK): consider all-or-nothing.
 - Not significant: no change; report the CI and the sample size a conclusive test would need.
+
+---
+
+## Results (added after the analysis was run; SIMULATED data)
+
+Source: [`analysis/microlearn_analytics.ipynb`](../../analysis/microlearn_analytics.ipynb), numbers in [`results.json`](results.json). SQL and pandas agree exactly.
+
+| Arm | Users (≥7 days observed) | Returned days 1–7 | 7-day return rate |
+|---|---:|---:|---:|
+| partial_credit (control) | 300 | 227 | 75.7% |
+| all_or_nothing (treatment) | 300 | 232 | 77.3% |
+
+- **Sample-ratio check:** 300 / 300, χ² = 0.00, p = 1.00. The split is fine.
+- **Primary result:** treatment − control = **+1.7 pp** (95% CI **−5.1 to +8.5 pp**), z = 0.48, **p = 0.63**. Not significant.
+- **Guardrail:** abandonment was 16.2% in treatment vs 15.5% in control (+0.7 pp, within the 3 pp limit).
+- **Secondary (descriptive only):** lessons completed per user in the first 14 days: 5.36 in treatment vs 6.21 in control; XP per completion: 9.2 vs 13.5.
+
+**Decision, per the rule fixed in advance:** not significant, so **no change; keep partial credit.**
+
+**What we learn, honestly:**
+
+1. **The planning assumption was wrong.** I assumed a 40% control return rate; the observed rate was 75.7%. At that baseline the minimum detectable effect with 300 per arm is about 10.4 pp.
+2. **We know the true answer here, because the data is simulated.** A separate 20,000-learner run of the same simulator ([`ground_truth.json`](../../analysis/data/ground_truth.json)) puts the true effect at **−1.93 pp** (95% CI −3.09 to −0.77): all-or-nothing *does* hurt return, slightly. This test's power to detect an effect that size was about 9%, and its point estimate even has the wrong sign. The true effect is inside its CI, so the CI is honest; the test just has nowhere near enough data.
+3. **Detecting a 2 pp effect at this baseline needs about 7,960 users per arm** (α = 0.05, power 0.8). A real test would need either that much traffic or a more sensitive metric. The secondary metric (completions per user) moved in the expected direction and could be pre-registered as the primary next time, with a variance-reduction method such as CUPED.

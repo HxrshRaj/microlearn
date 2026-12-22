@@ -378,11 +378,14 @@ class Simulator:
                 r["viewer_rank"] = "" if rank is None else rank
                 r["viewer_on_board"] = rank is not None
 
-    def run(self) -> list[dict]:
+    def run(self, leaderboard_ranks: bool = True) -> list[dict]:
         self._make_learners()
         for lr in self.learners:
             self._simulate_learner(lr)
-        self._fill_leaderboard()
+        if leaderboard_ranks:  # O(views x users); skipped for the large ground-truth run
+            self._fill_leaderboard()
+        else:
+            self.rows.sort(key=lambda r: (r["event_time_ms"], r["user_id"]))
         return self.rows
 
     def learner_table(self) -> list[dict]:

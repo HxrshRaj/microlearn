@@ -1,0 +1,734 @@
+{
+  "data_source": "simulated",
+  "n_users": 600,
+  "n_events": 23430,
+  "observation_end": "2026-12-20",
+  "funnel": [
+    {
+      "step": "signed_up",
+      "users": 500,
+      "conversion_from_previous": 1.0,
+      "drop_off_from_previous": 0,
+      "conversion_from_start": 1.0
+    },
+    {
+      "step": "lesson_started",
+      "users": 493,
+      "conversion_from_previous": 0.986,
+      "drop_off_from_previous": 7,
+      "conversion_from_start": 0.986
+    },
+    {
+      "step": "first_lesson_completed",
+      "users": 476,
+      "conversion_from_previous": 0.9655,
+      "drop_off_from_previous": 17,
+      "conversion_from_start": 0.952
+    },
+    {
+      "step": "streak_3_day",
+      "users": 98,
+      "conversion_from_previous": 0.2059,
+      "drop_off_from_previous": 378,
+      "conversion_from_start": 0.196
+    }
+  ],
+  "funnel_by_cohort": [
+    {
+      "signup_week": "2026-10-19",
+      "signed_up": 50,
+      "lesson_started": 48.0,
+      "first_lesson_completed": 47.0,
+      "streak_3_day": 14.0,
+      "start_rate": 0.96,
+      "activation_rate": 0.94,
+      "streak3_rate": 0.28
+    },
+    {
+      "signup_week": "2026-10-26",
+      "signed_up": 60,
+      "lesson_started": 60.0,
+      "first_lesson_completed": 56.0,
+      "streak_3_day": 5.0,
+      "start_rate": 1.0,
+      "activation_rate": 0.933,
+      "streak3_rate": 0.083
+    },
+    {
+      "signup_week": "2026-11-02",
+      "signed_up": 65,
+      "lesson_started": 64.0,
+      "first_lesson_completed": 62.0,
+      "streak_3_day": 15.0,
+      "start_rate": 0.985,
+      "activation_rate": 0.954,
+      "streak3_rate": 0.231
+    },
+    {
+      "signup_week": "2026-11-09",
+      "signed_up": 70,
+      "lesson_started": 69.0,
+      "first_lesson_completed": 66.0,
+      "streak_3_day": 17.0,
+      "start_rate": 0.986,
+      "activation_rate": 0.943,
+      "streak3_rate": 0.243
+    },
+    {
+      "signup_week": "2026-11-16",
+      "signed_up": 75,
+      "lesson_started": 73.0,
+      "first_lesson_completed": 71.0,
+      "streak_3_day": 11.0,
+      "start_rate": 0.973,
+      "activation_rate": 0.947,
+      "streak3_rate": 0.147
+    },
+    {
+      "signup_week": "2026-11-23",
+      "signed_up": 85,
+      "lesson_started": 84.0,
+      "first_lesson_completed": 84.0,
+      "streak_3_day": 15.0,
+      "start_rate": 0.988,
+      "activation_rate": 0.988,
+      "streak3_rate": 0.176
+    },
+    {
+      "signup_week": "2026-11-30",
+      "signed_up": 95,
+      "lesson_started": 95.0,
+      "first_lesson_completed": 90.0,
+      "streak_3_day": 21.0,
+      "start_rate": 1.0,
+      "activation_rate": 0.947,
+      "streak3_rate": 0.221
+    }
+  ],
+  "nday_retention": [
+    {
+      "day_n": 0,
+      "eligible_users": 600,
+      "retained_users": 389,
+      "retention": 0.6483
+    },
+    {
+      "day_n": 1,
+      "eligible_users": 600,
+      "retained_users": 191,
+      "retention": 0.3183
+    },
+    {
+      "day_n": 2,
+      "eligible_users": 600,
+      "retained_users": 187,
+      "retention": 0.3117
+    },
+    {
+      "day_n": 3,
+      "eligible_users": 600,
+      "retained_users": 173,
+      "retention": 0.2883
+    },
+    {
+      "day_n": 4,
+      "eligible_users": 600,
+      "retained_users": 169,
+      "retention": 0.2817
+    },
+    {
+      "day_n": 5,
+      "eligible_users": 600,
+      "retained_users": 143,
+      "retention": 0.2383
+    },
+    {
+      "day_n": 6,
+      "eligible_users": 600,
+      "retained_users": 119,
+      "retention": 0.1983
+    },
+    {
+      "day_n": 7,
+      "eligible_users": 600,
+      "retained_users": 105,
+      "retention": 0.175
+    },
+    {
+      "day_n": 8,
+      "eligible_users": 585,
+      "retained_users": 104,
+      "retention": 0.1778
+    },
+    {
+      "day_n": 9,
+      "eligible_users": 573,
+      "retained_users": 86,
+      "retention": 0.1501
+    },
+    {
+      "day_n": 10,
+      "eligible_users": 560,
+      "retained_users": 75,
+      "retention": 0.1339
+    },
+    {
+      "day_n": 11,
+      "eligible_users": 542,
+      "retained_users": 65,
+      "retention": 0.1199
+    },
+    {
+      "day_n": 12,
+      "eligible_users": 528,
+      "retained_users": 61,
+      "retention": 0.1155
+    },
+    {
+      "day_n": 13,
+      "eligible_users": 510,
+      "retained_users": 59,
+      "retention": 0.1157
+    },
+    {
+      "day_n": 14,
+      "eligible_users": 500,
+      "retained_users": 35,
+      "retention": 0.07
+    },
+    {
+      "day_n": 15,
+      "eligible_users": 491,
+      "retained_users": 42,
+      "retention": 0.0855
+    },
+    {
+      "day_n": 16,
+      "eligible_users": 479,
+      "retained_users": 38,
+      "retention": 0.0793
+    },
+    {
+      "day_n": 17,
+      "eligible_users": 456,
+      "retained_users": 33,
+      "retention": 0.0724
+    },
+    {
+      "day_n": 18,
+      "eligible_users": 440,
+      "retained_users": 31,
+      "retention": 0.0705
+    },
+    {
+      "day_n": 19,
+      "eligible_users": 427,
+      "retained_users": 23,
+      "retention": 0.0539
+    },
+    {
+      "day_n": 20,
+      "eligible_users": 417,
+      "retained_users": 29,
+      "retention": 0.0695
+    },
+    {
+      "day_n": 21,
+      "eligible_users": 405,
+      "retained_users": 21,
+      "retention": 0.0519
+    },
+    {
+      "day_n": 22,
+      "eligible_users": 397,
+      "retained_users": 17,
+      "retention": 0.0428
+    },
+    {
+      "day_n": 23,
+      "eligible_users": 386,
+      "retained_users": 17,
+      "retention": 0.044
+    },
+    {
+      "day_n": 24,
+      "eligible_users": 369,
+      "retained_users": 12,
+      "retention": 0.0325
+    },
+    {
+      "day_n": 25,
+      "eligible_users": 361,
+      "retained_users": 16,
+      "retention": 0.0443
+    },
+    {
+      "day_n": 26,
+      "eligible_users": 346,
+      "retained_users": 11,
+      "retention": 0.0318
+    },
+    {
+      "day_n": 27,
+      "eligible_users": 333,
+      "retained_users": 9,
+      "retention": 0.027
+    },
+    {
+      "day_n": 28,
+      "eligible_users": 320,
+      "retained_users": 11,
+      "retention": 0.0344
+    }
+  ],
+  "weekly_cohort_retention": {
+    "2026-10-19": {
+      "0": 0.92,
+      "1": 0.56,
+      "2": 0.36,
+      "3": 0.2,
+      "4": 0.16,
+      "5": 0.16,
+      "6": 0.06,
+      "7": 0.04,
+      "8": 0.0
+    },
+    "2026-10-26": {
+      "0": 0.8833,
+      "1": 0.5333,
+      "2": 0.4,
+      "3": 0.1833,
+      "4": 0.1167,
+      "5": 0.0667,
+      "6": 0.0667,
+      "7": 0.0,
+      "8": null
+    },
+    "2026-11-02": {
+      "0": 0.9385,
+      "1": 0.5846,
+      "2": 0.3385,
+      "3": 0.1538,
+      "4": 0.0308,
+      "5": 0.0923,
+      "6": 0.0,
+      "7": null,
+      "8": null
+    },
+    "2026-11-09": {
+      "0": 0.9,
+      "1": 0.6,
+      "2": 0.3143,
+      "3": 0.2286,
+      "4": 0.1857,
+      "5": 0.0833,
+      "6": null,
+      "7": null,
+      "8": null
+    },
+    "2026-11-16": {
+      "0": 0.8667,
+      "1": 0.6533,
+      "2": 0.4,
+      "3": 0.2267,
+      "4": 0.1333,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null
+    },
+    "2026-11-23": {
+      "0": 0.9412,
+      "1": 0.5176,
+      "2": 0.3529,
+      "3": 0.0769,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null
+    },
+    "2026-11-30": {
+      "0": 0.9263,
+      "1": 0.5895,
+      "2": 0.4167,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null
+    },
+    "2026-12-07": {
+      "0": 0.78,
+      "1": 0.5,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null
+    }
+  },
+  "time_to_answer": [
+    {
+      "lesson_difficulty": "easy",
+      "correct": false,
+      "answers": 417,
+      "p25_s": 7.71,
+      "median_s": 10.42,
+      "p90_s": 19.3
+    },
+    {
+      "lesson_difficulty": "easy",
+      "correct": true,
+      "answers": 1923,
+      "p25_s": 6.09,
+      "median_s": 8.23,
+      "p90_s": 15.94
+    },
+    {
+      "lesson_difficulty": "hard",
+      "correct": false,
+      "answers": 994,
+      "p25_s": 14.36,
+      "median_s": 20.1,
+      "p90_s": 39.48
+    },
+    {
+      "lesson_difficulty": "hard",
+      "correct": true,
+      "answers": 1122,
+      "p25_s": 11.95,
+      "median_s": 16.16,
+      "p90_s": 30.78
+    },
+    {
+      "lesson_difficulty": "medium",
+      "correct": false,
+      "answers": 1185,
+      "p25_s": 9.96,
+      "median_s": 14.12,
+      "p90_s": 25.4
+    },
+    {
+      "lesson_difficulty": "medium",
+      "correct": true,
+      "answers": 2665,
+      "p25_s": 8.2,
+      "median_s": 11.14,
+      "p90_s": 20.78
+    }
+  ],
+  "time_to_answer_overall_median_s": 12.05,
+  "lesson_dropoff": [
+    {
+      "lesson_id": 1,
+      "difficulty": "hard",
+      "started": 853,
+      "abandoned": 249,
+      "completed": 604,
+      "abandon_rate": 0.2919,
+      "mean_score": 51.82,
+      "churned_after": 61,
+      "title": "Reading a Wiring Diagram"
+    },
+    {
+      "lesson_id": 2,
+      "difficulty": "medium",
+      "started": 603,
+      "abandoned": 79,
+      "completed": 524,
+      "abandon_rate": 0.131,
+      "mean_score": 64.69,
+      "churned_after": 41,
+      "title": "Torque Spec Fundamentals"
+    },
+    {
+      "lesson_id": 3,
+      "difficulty": "easy",
+      "started": 483,
+      "abandoned": 38,
+      "completed": 445,
+      "abandon_rate": 0.0787,
+      "mean_score": 79.44,
+      "churned_after": 33,
+      "title": "Customer Communication Basics"
+    },
+    {
+      "lesson_id": 4,
+      "difficulty": "medium",
+      "started": 445,
+      "abandoned": 51,
+      "completed": 394,
+      "abandon_rate": 0.1146,
+      "mean_score": 69.92,
+      "churned_after": 34,
+      "title": "Brake System Basics"
+    },
+    {
+      "lesson_id": 5,
+      "difficulty": "hard",
+      "started": 446,
+      "abandoned": 133,
+      "completed": 313,
+      "abandon_rate": 0.2982,
+      "mean_score": 55.11,
+      "churned_after": 36,
+      "title": "Understanding OBD-II Codes"
+    },
+    {
+      "lesson_id": 6,
+      "difficulty": "medium",
+      "started": 314,
+      "abandoned": 37,
+      "completed": 277,
+      "abandon_rate": 0.1178,
+      "mean_score": 72.74,
+      "churned_after": 33,
+      "title": "Battery and Charging System Checks"
+    },
+    {
+      "lesson_id": 7,
+      "difficulty": "medium",
+      "started": 252,
+      "abandoned": 28,
+      "completed": 224,
+      "abandon_rate": 0.1111,
+      "mean_score": 71.21,
+      "churned_after": 26,
+      "title": "Tire Wear Patterns"
+    },
+    {
+      "lesson_id": 8,
+      "difficulty": "easy",
+      "started": 221,
+      "abandoned": 15,
+      "completed": 206,
+      "abandon_rate": 0.0679,
+      "mean_score": 81.55,
+      "churned_after": 19,
+      "title": "Shop Safety Fundamentals"
+    },
+    {
+      "lesson_id": 9,
+      "difficulty": "medium",
+      "started": 201,
+      "abandoned": 20,
+      "completed": 181,
+      "abandon_rate": 0.0995,
+      "mean_score": 69.06,
+      "churned_after": 12,
+      "title": "Fluid Types and Intervals"
+    },
+    {
+      "lesson_id": 10,
+      "difficulty": "easy",
+      "started": 191,
+      "abandoned": 7,
+      "completed": 184,
+      "abandon_rate": 0.0366,
+      "mean_score": 86.41,
+      "churned_after": 14,
+      "title": "Reading a Repair Order"
+    },
+    {
+      "lesson_id": 11,
+      "difficulty": "easy",
+      "started": 183,
+      "abandoned": 18,
+      "completed": 165,
+      "abandon_rate": 0.0984,
+      "mean_score": 85.45,
+      "churned_after": 16,
+      "title": "Basic Hand Tool Care"
+    },
+    {
+      "lesson_id": 12,
+      "difficulty": "medium",
+      "started": 198,
+      "abandoned": 27,
+      "completed": 171,
+      "abandon_rate": 0.1364,
+      "mean_score": 72.51,
+      "churned_after": 15,
+      "title": "Understanding Warranty Claims"
+    },
+    {
+      "lesson_id": 13,
+      "difficulty": "hard",
+      "started": 183,
+      "abandoned": 42,
+      "completed": 141,
+      "abandon_rate": 0.2295,
+      "mean_score": 53.55,
+      "churned_after": 22,
+      "title": "Electrical Circuit Fundamentals"
+    },
+    {
+      "lesson_id": 14,
+      "difficulty": "easy",
+      "started": 182,
+      "abandoned": 12,
+      "completed": 170,
+      "abandon_rate": 0.0659,
+      "mean_score": 82.35,
+      "churned_after": 16,
+      "title": "Handling Customer Complaints"
+    },
+    {
+      "lesson_id": 15,
+      "difficulty": "medium",
+      "started": 177,
+      "abandoned": 23,
+      "completed": 154,
+      "abandon_rate": 0.1299,
+      "mean_score": 70.13,
+      "churned_after": 15,
+      "title": "Preventive Maintenance Scheduling"
+    }
+  ],
+  "abandon_by_difficulty": [
+    {
+      "difficulty": "easy",
+      "started": 1260,
+      "abandoned": 90,
+      "abandon_rate": 0.0714
+    },
+    {
+      "difficulty": "hard",
+      "started": 1482,
+      "abandoned": 424,
+      "abandon_rate": 0.2861
+    },
+    {
+      "difficulty": "medium",
+      "started": 2190,
+      "abandoned": 265,
+      "abandon_rate": 0.121
+    }
+  ],
+  "power_users": [
+    {
+      "segment": "power (7+ days)",
+      "users": 37,
+      "completions": 613.0,
+      "user_share": 0.074,
+      "completion_share": 0.2118
+    },
+    {
+      "segment": "regular (3-6 days)",
+      "users": 264,
+      "completions": 1850.0,
+      "user_share": 0.528,
+      "completion_share": 0.6393
+    },
+    {
+      "segment": "casual (1-2 days)",
+      "users": 174,
+      "completions": 431.0,
+      "user_share": 0.348,
+      "completion_share": 0.1489
+    },
+    {
+      "segment": "inactive (0 days)",
+      "users": 25,
+      "completions": 0.0,
+      "user_share": 0.05,
+      "completion_share": 0.0
+    }
+  ],
+  "difficulty_variant": [
+    {
+      "sim_difficulty_variant": "challenging",
+      "started": 2313.0,
+      "abandoned": 451.0,
+      "mean_score": 65.06,
+      "abandon_rate": 0.195
+    },
+    {
+      "sim_difficulty_variant": "standard",
+      "started": 2619.0,
+      "abandoned": 328.0,
+      "mean_score": 71.74,
+      "abandon_rate": 0.1252
+    }
+  ],
+  "experiment": {
+    "arms": [
+      {
+        "exp_xp_rule": "partial_credit",
+        "users": 300,
+        "returned_d1_7": 227,
+        "return_rate": 0.7567
+      },
+      {
+        "exp_xp_rule": "all_or_nothing",
+        "users": 300,
+        "returned_d1_7": 232,
+        "return_rate": 0.7733
+      }
+    ],
+    "srm": {
+      "chi2": 0.0,
+      "p_value": 1.0
+    },
+    "test": {
+      "p_treatment": 0.7733333333333333,
+      "p_control": 0.7566666666666667,
+      "diff": 0.016666666666666607,
+      "ci_low": -0.05117292312752496,
+      "ci_high": 0.08450625646085817,
+      "z": 0.4814262097931776,
+      "p_value": 0.6302136124751858,
+      "relative_lift": 0.022026431718061595
+    },
+    "power": [
+      {
+        "effect_pp": 5.0,
+        "users_per_arm": 1471
+      },
+      {
+        "effect_pp": 10.0,
+        "users_per_arm": 356
+      }
+    ],
+    "ground_truth": {
+      "data_source": "simulated",
+      "n_learners": 20000,
+      "seed": 777,
+      "users_per_arm": {
+        "all_or_nothing": 9981,
+        "partial_credit": 10019
+      },
+      "return_rate": {
+        "all_or_nothing": 0.7635507464181945,
+        "partial_credit": 0.782812655953688
+      },
+      "true_effect_pp": -1.93,
+      "ci95_pp": [
+        -3.09,
+        -0.77
+      ]
+    }
+  },
+  "experiment_secondary": [
+    {
+      "exp_xp_rule": "partial_credit",
+      "users_14d": 253,
+      "completions_per_user_14d": 6.2055,
+      "abandon_rate": 0.1551,
+      "perfect_share": 0.5265,
+      "xp_per_completion": 13.5032
+    },
+    {
+      "exp_xp_rule": "all_or_nothing",
+      "users_14d": 247,
+      "completions_per_user_14d": 5.3603,
+      "abandon_rate": 0.1616,
+      "perfect_share": 0.4864,
+      "xp_per_completion": 9.2467
+    }
+  ]
+}
