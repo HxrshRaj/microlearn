@@ -1,0 +1,16 @@
+data_source,lesson_id,difficulty,started,abandoned,completed,abandon_rate,mean_score,churned_after,title,category
+simulated,1,hard,853,249,604,0.2919,51.82,61,Reading a Wiring Diagram,Diagnostics
+simulated,2,medium,603,79,524,0.131,64.69,41,Torque Spec Fundamentals,Service Basics
+simulated,3,easy,483,38,445,0.0787,79.44,33,Customer Communication Basics,Service Advisor
+simulated,4,medium,445,51,394,0.1146,69.92,34,Brake System Basics,Safety
+simulated,5,hard,446,133,313,0.2982,55.11,36,Understanding OBD-II Codes,Diagnostics
+simulated,6,medium,314,37,277,0.1178,72.74,33,Battery and Charging System Checks,Electrical Systems
+simulated,7,medium,252,28,224,0.1111,71.21,26,Tire Wear Patterns,Diagnostics
+simulated,8,easy,221,15,206,0.0679,81.55,19,Shop Safety Fundamentals,Safety
+simulated,9,medium,201,20,181,0.0995,69.06,12,Fluid Types and Intervals,Service Basics
+simulated,10,easy,191,7,184,0.0366,86.41,14,Reading a Repair Order,Service Advisor
+simulated,11,easy,183,18,165,0.0984,85.45,16,Basic Hand Tool Care,Tools & Equipment
+simulated,12,medium,198,27,171,0.1364,72.51,15,Understanding Warranty Claims,Shop Management
+simulated,13,hard,183,42,141,0.2295,53.55,22,Electrical Circuit Fundamentals,Electrical Systems
+simulated,14,easy,182,12,170,0.0659,82.35,16,Handling Customer Complaints,Service Advisor
+simulated,15,medium,177,23,154,0.1299,70.13,15,Preventive Maintenance Scheduling,Service Basics
