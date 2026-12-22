@@ -87,7 +87,7 @@ We tested whether giving XP only for a perfect quiz (all-or-nothing) changes how
 |---|---|
 | Event tracking in the app (server + browser), opt-out, no PII | **Verified** by 42 automated tests and a manual click-through on a local build (no data sent anywhere) |
 | SQL and Python numbers agree | **Verified** by automated tests and assertions in the notebook |
-| Simulated events accepted by Amplitude | **Not verified**: needs your Amplitude API key (`python -m analysis.send_to_amplitude --send`) |
-| Amplitude charts match these numbers | **Not verified**: build them with [`amplitude-setup.md`](amplitude-setup.md), then compare with `results.json` |
-| Amplitude screenshots | **Not captured**: they must come from your Amplitude account; save them in `docs/analytics/amplitude/` |
+| Simulated events accepted by Amplitude | **Verified**: all 23,430 events sent on 2026-12-22, every batch HTTP 200 |
+| Amplitude charts match these numbers | **Verified** for the funnel, N-day retention (days 0 to 4), experiment, lesson drop-off and time to answer: all exact. See [`amplitude/`](amplitude/README.md) |
+| Amplitude screenshots | **Captured**: [`amplitude/`](amplitude/README.md); every chart is titled SIMULATED |
 | Findings hold for real learners | **Unknown**: the data is simulated |

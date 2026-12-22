@@ -35,7 +35,7 @@ The live app is instrumented for product analytics: Amplitude's Browser SDK on t
 | Stakeholder report | [docs/analytics/insights-report.md](docs/analytics/insights-report.md) |
 | Amplitude project setup and chart definitions | [docs/analytics/amplitude-setup.md](docs/analytics/amplitude-setup.md) |
 
-Headline numbers, **from simulated data**: 95% of learners complete a first lesson but only 20% reach a 3-day streak; day-1 / day-7 / day-28 retention are 32% / 17.5% / 3.4%. The XP-rule A/B test (300 per arm) was inconclusive at +1.7 pp (95% CI −5.1 to +8.5, p = 0.63), while the simulator's true effect is −1.9 pp: the test was underpowered, as the pre-registration warned. Amplitude dashboard screenshots aren't in the repo yet, because they have to be taken from the Amplitude account (see the setup doc).
+Headline numbers, **from simulated data**: 95% of learners complete a first lesson but only 20% reach a 3-day streak; day-1 / day-7 / day-28 retention are 32% / 17.5% / 3.4%. The XP-rule A/B test (300 per arm) was inconclusive at +1.7 pp (95% CI −5.1 to +8.5, p = 0.63), while the simulator's true effect is −1.9 pp: the test was underpowered, as the pre-registration warned. The simulated events are loaded into an Amplitude project (`MicroLearn - SIMULATED`). Amplitude's own funnel, retention, experiment, drop-off and time-to-answer charts give exactly the same numbers as the SQL: [screenshots and comparison](docs/analytics/amplitude/README.md).
 
 ```bash
 pip install -r analysis/requirements.txt

@@ -50,4 +50,4 @@ Put them on one dashboard named **"MicroLearn - SIMULATED data"**, and write "SI
 
 ## 3. Screenshots
 
-Save exports of the real charts (⋯ → *Download PNG*) into `docs/analytics/amplitude/` with these names: `funnel.png`, `retention.png`, `time_to_answer.png`, `lesson_dropoff.png`, `experiment.png`, `dashboard.png`. **None are committed yet**: they have to come from your Amplitude account. The charts in `docs/analytics/charts/` are matplotlib renders from the notebook, not Amplitude screenshots.
+Screenshots of the real Amplitude charts (funnel, N-day retention, experiment, lesson drop-off, time to answer) are in [`amplitude/`](amplitude/), each with the Amplitude value next to the SQL value. All five match exactly. The charts in `docs/analytics/charts/` are matplotlib renders from the notebook, not Amplitude screenshots.
