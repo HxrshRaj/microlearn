@@ -9,7 +9,7 @@
 const { newDb } = require('pg-mem');
 const createApp = require('../../server/app');
 
-async function buildTestApp() {
+async function buildTestApp(options = {}) {
   const db = newDb({ autoCreateForeignKeyIndices: true });
   db.public.registerFunction({
     name: 'current_database',
@@ -37,7 +37,7 @@ async function buildTestApp() {
     return { app: nestApp.getHttpServer(), knex };
   }
 
-  const app = createApp(knex);
+  const app = createApp(knex, options);
   return { app, knex };
 }
 

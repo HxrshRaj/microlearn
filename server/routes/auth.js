@@ -8,6 +8,8 @@ const {
   validatePassword,
 } = require('../lib/auth');
 const { SESSION_COOKIE_NAME, SESSION_TTL_MS, createSession, destroySession } = require('../lib/session');
+const { buildEvent, requestContext } = require('../lib/analytics');
+const { assignXpRule } = require('../lib/experiments');
 
 const signupSchema = z.object({
   username: z.string(),
@@ -34,8 +36,13 @@ function publicUser(user) {
   return { id: user.id, username: user.username, email: user.email, createdAt: user.created_at };
 }
 
-/** @param {import('knex').Knex} knex */
-module.exports = function createAuthRouter(knex) {
+const noopAnalytics = { send: async () => false };
+
+/**
+ * @param {import('knex').Knex} knex
+ * @param {{analytics?: {send: Function}}} [options]
+ */
+module.exports = function createAuthRouter(knex, { analytics = noopAnalytics } = {}) {
   const router = express.Router();
 
   router.post('/signup', async (req, res) => {
@@ -78,6 +85,28 @@ module.exports = function createAuthRouter(knex) {
     const { token } = await createSession(knex, user.id, { userAgent: req.get('user-agent') });
     res.cookie(SESSION_COOKIE_NAME, token, cookieOptions());
     res.status(201).json({ user: publicUser(user) });
+
+    const ctx = requestContext(req);
+    const { rule, experimentActive } = assignXpRule(user.id);
+    const signupDate = new Date(user.created_at || Date.now()).toISOString().slice(0, 10);
+    analytics.send(
+      [
+        buildEvent({
+          eventType: 'Signed Up',
+          userId: user.id,
+          ctx,
+          props: { signup_method: 'email' },
+          userProps: {
+            signup_date: signupDate,
+            exp_xp_rule: rule,
+            exp_xp_rule_active: experimentActive,
+            total_xp: 0,
+            current_streak: 0,
+          },
+        }),
+      ],
+      ctx,
+    );
   });
 
   router.post('/login', async (req, res) => {
@@ -101,6 +130,9 @@ module.exports = function createAuthRouter(knex) {
     const { token } = await createSession(knex, user.id, { userAgent: req.get('user-agent') });
     res.cookie(SESSION_COOKIE_NAME, token, cookieOptions());
     res.json({ user: publicUser(user) });
+
+    const ctx = requestContext(req);
+    analytics.send([buildEvent({ eventType: 'Logged In', userId: user.id, ctx, props: { login_method: 'email' } })], ctx);
   });
 
   router.post('/logout', async (req, res) => {

@@ -25,8 +25,11 @@ function scoreQuiz(questions, answers = {}) {
 /**
  * @param {number} score - 0-100
  * @param {number} xpReward - max XP available for a perfect score on this lesson
+ * @param {'partial_credit'|'all_or_nothing'} [rule] - XP rule; partial credit is the
+ *   default product behaviour, all-or-nothing is the experiment's treatment arm.
  */
-function computeXp(score, xpReward) {
+function computeXp(score, xpReward, rule = 'partial_credit') {
+  if (rule === 'all_or_nothing') return score === 100 ? xpReward : 0;
   return Math.round((score / 100) * xpReward);
 }
 

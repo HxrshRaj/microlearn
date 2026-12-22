@@ -47,4 +47,24 @@ function applyActivity(stats, today = todayISO()) {
   return { currentStreak, longestStreak, lastActivityDate };
 }
 
-module.exports = { todayISO, daysBetween, applyActivity };
+/**
+ * Classifies what one activity did to a streak, for analytics events.
+ * - 'unchanged': second activity on the same day
+ * - 'extended':  streak grew (including a first-ever streak of 1)
+ * - 'broken':    there was a running streak, but the gap was > 1 day, so it
+ *                reset to 1. (Detected at the next activity -- the server has no
+ *                cron, so a streak is only known to be broken when the learner returns.)
+ * @returns {{kind: 'unchanged'|'extended'|'broken', previousStreak: number, daysInactive: number|null}}
+ */
+function classifyStreakChange(before, after, today = todayISO()) {
+  const previousStreak = Number(before.currentStreak) || 0;
+  const last = toDateString(before.lastActivityDate);
+  const daysInactive = last ? daysBetween(last, today) : null;
+  if (last === today) return { kind: 'unchanged', previousStreak, daysInactive: 0 };
+  if (previousStreak > 0 && daysInactive !== null && daysInactive > 1 && after.currentStreak === 1) {
+    return { kind: 'broken', previousStreak, daysInactive };
+  }
+  return { kind: 'extended', previousStreak, daysInactive };
+}
+
+module.exports = { todayISO, daysBetween, applyActivity, classifyStreakChange };

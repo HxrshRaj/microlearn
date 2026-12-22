@@ -6,6 +6,13 @@ const topnav = document.getElementById('topnav');
 const topbarStats = document.getElementById('topbar-stats');
 const logoutBtn = document.getElementById('logout-btn');
 
+// Product analytics (public/analytics.js). A no-op stub keeps the app working
+// if that script failed to load.
+const analytics = (window.MLAnalytics && window.MLAnalytics.client) || {
+  init: async () => false, track: () => false, identify() {}, reset() {}, headers: () => ({}),
+  hasConsent: () => false, setConsent: async () => false, isActive: () => false,
+};
+
 let state = {
   user: null,
   authMode: 'login', // 'login' | 'signup'
@@ -15,6 +22,9 @@ let state = {
   stats: null,
   currentLesson: null,
   answers: {},
+  timings: {},        // questionId -> ms from lesson open (or previous answer) to first pick
+  lessonOpenedAt: 0,
+  lastAnswerAt: 0,
 };
 
 function escapeHtml(str) {
@@ -26,7 +36,11 @@ function escapeHtml(str) {
 async function fetchJSON(url, opts = {}) {
   let res;
   try {
-    res = await fetch(url, { credentials: 'same-origin', ...opts });
+    res = await fetch(url, {
+      credentials: 'same-origin',
+      ...opts,
+      headers: { ...analytics.headers(), ...(opts.headers || {}) },
+    });
   } catch (networkErr) {
     const err = new Error('Network error — check your connection and try again.');
     err.isNetworkError = true;
@@ -151,6 +165,7 @@ function renderAuth() {
         body: JSON.stringify(payload),
       });
       state.user = user;
+      analytics.identify(user.id);
       setChromeVisible(true);
       await goToDashboard();
     } catch (err) {
@@ -167,7 +182,8 @@ async function logout() {
   } catch (err) {
     // logging out client-side regardless — a failed logout call shouldn't trap the user
   }
-  state = { ...state, user: null, lessons: [], stats: null, currentLesson: null, answers: {} };
+  analytics.reset();
+  state = { ...state, user: null, lessons: [], stats: null, currentLesson: null, answers: {}, timings: {} };
   setChromeVisible(false);
   state.authMode = 'login';
   renderAuth();
@@ -272,6 +288,16 @@ async function openLesson(id) {
     const lesson = await fetchJSON(`/api/lessons/${id}`);
     state.currentLesson = lesson;
     state.answers = {};
+    state.timings = {};
+    state.lessonOpenedAt = Date.now();
+    state.lastAnswerAt = state.lessonOpenedAt;
+    analytics.track('Lesson Started', {
+      lesson_id: lesson.id,
+      lesson_category: lesson.category,
+      lesson_xp_reward: lesson.xp_reward,
+      question_count: lesson.questions.length,
+      is_retry: Boolean((state.lessons.find((l) => l.id === lesson.id) || {}).completed),
+    });
     renderQuiz();
   } catch (err) {
     if (await handleAuthFailure(err)) return;
@@ -307,6 +333,13 @@ function renderQuiz() {
   `;
 
   document.getElementById('back-btn').addEventListener('click', () => {
+    analytics.track('Lesson Abandoned', {
+      lesson_id: currentLesson.id,
+      lesson_category: currentLesson.category,
+      questions_answered: Object.keys(answers).length,
+      question_count: currentLesson.questions.length,
+      seconds_in_lesson: Math.round((Date.now() - state.lessonOpenedAt) / 1000),
+    });
     state.currentLesson = null;
     goToDashboard();
   });
@@ -315,6 +348,11 @@ function renderQuiz() {
     opt.addEventListener('click', () => {
       const qid = Number(opt.dataset.qid);
       const oi = Number(opt.dataset.oi);
+      if (state.timings[qid] === undefined) {
+        const now = Date.now();
+        state.timings[qid] = now - state.lastAnswerAt;
+        state.lastAnswerAt = now;
+      }
       state.answers[qid] = oi;
       renderQuiz();
     });
@@ -330,7 +368,7 @@ async function submitQuiz() {
     const result = await fetchJSON(`/api/lessons/${currentLesson.id}/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answers }),
+      body: JSON.stringify({ answers, timings: state.timings }),
     });
     state.stats = { ...state.stats, ...result.stats };
     updateTopbar(result.stats);
@@ -472,7 +510,20 @@ function renderProfile(profile) {
         <div class="stat-name">Total attempts</div>
       </div>
     </div>
+
+    <div class="privacy-card">
+      <label class="privacy-toggle">
+        <input type="checkbox" id="analytics-consent" ${analytics.hasConsent() ? 'checked' : ''} />
+        <span>Share anonymous usage analytics</span>
+      </label>
+      <p class="field-hint">Helps us see which lessons are too hard or too easy. We never send your email or username, and you can switch this off any time.</p>
+    </div>
   `;
+
+  document.getElementById('analytics-consent').addEventListener('change', async (e) => {
+    await analytics.setConsent(e.target.checked);
+    if (e.target.checked && state.user) analytics.identify(state.user.id);
+  });
 }
 
 // --------------------------------------------------------- Leaderboard ----
@@ -482,6 +533,12 @@ async function goToLeaderboard() {
   root.innerHTML = '<div class="empty-state"><p>Loading the leaderboard…</p></div>';
   try {
     const leaderboard = await fetchJSON('/api/leaderboard');
+    const me = leaderboard.find((r) => r.isYou);
+    analytics.track('Leaderboard Viewed', {
+      entries_shown: leaderboard.length,
+      viewer_rank: me ? me.rank : null,
+      viewer_on_board: Boolean(me),
+    });
     renderLeaderboard(leaderboard);
   } catch (err) {
     if (await handleAuthFailure(err)) return;
@@ -534,9 +591,17 @@ logoutBtn.addEventListener('click', logout);
 
 async function init() {
   try {
+    // Analytics config first, so the very first API calls already carry the
+    // device/session ids. A failure here must never block the app.
+    try {
+      await analytics.init(await fetchJSON('/api/analytics/config'));
+    } catch (e) {
+      // analytics stays disabled
+    }
     const { user } = await fetchJSON('/api/auth/me');
     if (user) {
       state.user = user;
+      analytics.identify(user.id);
       setChromeVisible(true);
       await goToDashboard();
     } else {

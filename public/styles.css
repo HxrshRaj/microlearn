@@ -764,6 +764,25 @@ main {
   margin: 4px 0 0;
 }
 
+/* Analytics consent toggle (Profile page) */
+.privacy-card {
+  margin-top: 24px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+}
+
+.privacy-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.privacy-toggle input { width: 18px; height: 18px; accent-color: var(--teal); }
+
 @media (max-width: 720px) {
   .topbar { flex-wrap: wrap; row-gap: 12px; }
   .topnav {
