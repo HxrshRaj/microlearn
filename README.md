@@ -29,6 +29,7 @@ The live app is instrumented for product analytics: Amplitude's Browser SDK on t
 | Tracking plan (events, properties, when each fires) | [docs/analytics/tracking-plan.md](docs/analytics/tracking-plan.md) |
 | Code | [server/lib/analytics.js](server/lib/analytics.js), [public/analytics.js](public/analytics.js), [server/lib/experiments.js](server/lib/experiments.js) |
 | Tests (mocked SDK / transport) | [tests/analytics/](tests/analytics) |
+| BI dashboard on the **simulated** data (Data Studio, view-only) | [dashboard](https://datastudio.google.com/reporting/84d631ef-d9de-42a6-86a0-391ad86893ba), [build notes and checks](docs/analytics/bi-dashboard.md) |
 | Labelled-**simulated** traffic (600 synthetic learners, every event in CSV) | [analysis/simulator.py](analysis/simulator.py), [analysis/data/simulated_events.csv](analysis/data/simulated_events.csv) |
 | Funnel, retention, behaviour, A/B test in SQL **and** pandas (must agree) | [analysis/sql/](analysis/sql), [analysis/metrics.py](analysis/metrics.py), [notebook](analysis/microlearn_analytics.ipynb) |
 | A/B pre-registration and result | [docs/analytics/experiment-xp-rule.md](docs/analytics/experiment-xp-rule.md) |

@@ -90,4 +90,5 @@ We tested whether giving XP only for a perfect quiz (all-or-nothing) changes how
 | Simulated events accepted by Amplitude | **Verified**: all 23,430 events sent on 2026-12-22, every batch HTTP 200 |
 | Amplitude charts match these numbers | **Verified** for the funnel, N-day retention (days 0 to 4), experiment, lesson drop-off and time to answer: all exact. See [`amplitude/`](amplitude/README.md) |
 | Amplitude screenshots | **Captured**: [`amplitude/`](amplitude/README.md); every chart is titled SIMULATED |
+| BI dashboard on the simulated data | **Published** (view-only): [Data Studio](https://datastudio.google.com/reporting/84d631ef-d9de-42a6-86a0-391ad86893ba); funnel, retention, cohort and A/B values checked against the CSVs. See [`bi-dashboard.md`](bi-dashboard.md) |
 | Findings hold for real learners | **Unknown**: the data is simulated |
